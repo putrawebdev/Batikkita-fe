@@ -1,16 +1,18 @@
 import axios from 'axios'
 
-// Semua permintaan memakai asal yang sama (Vite meneruskan /api dan /sanctum ke Laravel).
+const backendOrigin = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+
 export const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: `${backendOrigin}/api/v1`,
   withCredentials: true,
   withXSRFToken: true,
   headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
 })
 
-/** Minta cookie CSRF Sanctum. Wajib sebelum login/register. */
 export async function ensureCsrf() {
-  await axios.get('/sanctum/csrf-cookie', { withCredentials: true })
+  await axios.get(`${backendOrigin}/sanctum/csrf-cookie`, {
+    withCredentials: true,
+  })
 }
 
 // Jika token CSRF kedaluwarsa (419), ambil yang baru lalu ulangi permintaan satu kali.
