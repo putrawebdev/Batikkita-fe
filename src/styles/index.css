@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-sogan;
+  }
+  :focus-visible {
+    outline: 2px solid #A66A3F;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-6 py-3 text-[15px] font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-java text-warm hover:bg-terracotta;
+  }
+  .btn-dark {
+    @apply btn bg-sogan text-warm hover:bg-java;
+  }
+  .btn-outline {
+    @apply btn border-[1.5px] border-java text-java hover:bg-java hover:text-warm;
+  }
+  .btn-light {
+    @apply btn bg-warm text-sogan hover:bg-sand;
+  }
+  .field {
+    @apply min-h-[48px] w-full border border-line bg-warm px-4 text-[15px] text-ink placeholder:text-muted focus:border-java focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-sogan;
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold uppercase tracking-[0.18em] text-terracotta;
+  }
+  /* Ornamen Kawung sebagai aksen. Selalu dipakai dengan opacity rendah. */
+  .pattern-kawung {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D5B184' stroke-width='1.2'%3E%3Cellipse cx='28' cy='14' rx='8' ry='14'/%3E%3Cellipse cx='42' cy='28' rx='14' ry='8'/%3E%3Cellipse cx='28' cy='42' rx='8' ry='14'/%3E%3Cellipse cx='14' cy='28' rx='14' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+
+  /* Isi artikel dari editor teks kaya (materi Academy) */
+  .prose-batik { @apply text-[17px] leading-[1.85] text-ink; }
+  .prose-batik > * + * { @apply mt-5; }
+  .prose-batik h2 { @apply mt-10 font-display text-3xl font-semibold; scroll-margin-top: 96px; }
+  .prose-batik h3 { @apply mt-8 font-display text-2xl font-semibold; scroll-margin-top: 96px; }
+  .prose-batik h4 { @apply mt-6 font-display text-xl font-semibold; }
+  .prose-batik a { @apply text-terracotta underline underline-offset-2 hover:text-java; }
+  .prose-batik ul { @apply list-disc space-y-2 pl-6; }
+  .prose-batik ol { @apply list-decimal space-y-2 pl-6; }
+  .prose-batik blockquote { @apply border-l-4 border-sand bg-warm px-6 py-4 font-display text-xl italic text-sogan; }
+  .prose-batik img { @apply h-auto max-w-full border border-line; }
+  .prose-batik figcaption { @apply mt-2 text-center text-sm text-muted; }
+  .prose-batik table { @apply block w-full overflow-x-auto border-collapse text-[15px]; }
+  .prose-batik th, .prose-batik td { @apply border border-line px-3 py-2; }
+  .prose-batik th { @apply bg-cream text-left; }
+  .prose-batik hr { @apply my-10 border-line; }
+  .prose-batik pre { @apply overflow-x-auto bg-sogan p-4 text-sm text-cream; }
+  .prose-batik code { @apply bg-cream px-1 font-mono text-[0.9em]; }
+  .prose-batik pre code { @apply bg-transparent p-0; }
+}
