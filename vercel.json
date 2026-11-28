@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://laravel-putrawebdev.wasmer.app/api/:path*"
+    },
+    {
+      "source": "/sanctum/:path*",
+      "destination": "https://laravel-putrawebdev.wasmer.app/sanctum/:path*"
+    },
+    {
+      "source": "/storage/:path*",
+      "destination": "https://laravel-putrawebdev.wasmer.app/storage/:path*"
+    }
+  ]
+}
