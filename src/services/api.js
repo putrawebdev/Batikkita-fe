@@ -2,6 +2,7 @@ import axios from 'axios'
 
 const backendOrigin = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
+// Gunakan backendOrigin untuk membuat instance axios dengan pengaturan yang sesuai
 export const api = axios.create({
   baseURL: `${backendOrigin}/api/v1`,
   withCredentials: true,
