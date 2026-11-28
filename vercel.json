@@ -11,6 +11,10 @@
     {
       "source": "/storage/:path*",
       "destination": "https://laravel-putrawebdev.wasmer.app/storage/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
