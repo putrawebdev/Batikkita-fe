@@ -57,7 +57,7 @@ export async function uploadInlineAdminImage(file) {
 export async function uploadMotifImage(id, file, isPrimary = false) {
   const form = new FormData()
   form.append('image', file)
-  form.append('is_primary', String(isPrimary))
+  form.append('is_primary', isPrimary ? '1' : '0')
   const { data } = await api.post(`/admin/motifs/${id}/images`, form)
   return data.data
 }
