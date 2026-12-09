@@ -5,7 +5,6 @@ const EXPLORE = [
   { to: '/batik', label: 'Jelajah Batik' },
   { to: '/academy', label: 'Batik Academy' },
   { to: '/tutorial', label: 'Tutorial Membatik' },
-  { to: '/gallery', label: 'Galeri Karya' },
 ]
 const PLAY = [
   { to: '/coloring-studio', label: 'Coloring Studio' },
@@ -58,7 +57,7 @@ export default function Footer() {
         {col('Belajar & Berkreasi', PLAY)}
       </div>
       <div className="relative border-t border-sand/20 py-5 text-center text-sm text-cream/60">
-        &copy; {new Date().getFullYear()} {s.site_name}. Melestarikan batik Indonesia.
+        &copy; {new Date().getFullYear()} Kelompok 1. Melestarikan batik Indonesia.
       </div>
     </footer>
   )

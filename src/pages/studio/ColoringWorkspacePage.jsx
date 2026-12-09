@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useColorHistory } from '../../hooks/useColorHistory'
 import { useFetch } from '../../hooks/useFetch'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { createArtwork, getArtwork, publishArtwork, unpublishArtwork, updateArtwork } from '../../services/artworkService'
+import { createArtwork, getArtwork, updateArtwork } from '../../services/artworkService'
 import { getTemplate } from '../../services/coloringService'
 import { canvasToBlob, canvasToDataUrl, downloadBlob, isHex, prepareSvg, safeFilename, snapshot, svgToCanvas } from '../../utils/svgTools'
 import { getErrorMessage, getFieldErrors } from '../../utils/errors'
@@ -67,7 +67,6 @@ export default function ColoringWorkspacePage() {
   const [sheet, setSheet] = useState(false)
 
   const [artworkId, setArtworkId] = useState(null)
-  const [isPublic, setIsPublic] = useState(false)
   const [title, setTitle] = useState('')
   const [ready, setReady] = useState(false)
   const [loadingArtwork, setLoadingArtwork] = useState(false)
@@ -75,7 +74,7 @@ export default function ColoringWorkspacePage() {
 
   const [modal, setModal] = useState(null) // 'back' | 'reset' | 'login' | 'save' | 'done'
   const [saveError, setSaveError] = useState('')
-  const [busy, setBusy] = useState('') // 'save' | 'download' | 'publish'
+  const [busy, setBusy] = useState('') // 'save' | 'download'
   const [toast, setToast] = useState('')
 
   const notify = useCallback((message) => {
@@ -122,7 +121,6 @@ export default function ColoringWorkspacePage() {
           load(map)
           saved.current = snapshot(map)
           setArtworkId(art.id)
-          setIsPublic(!!art.is_public)
           setTitle(art.title)
           setReady(true)
         })
@@ -220,7 +218,6 @@ export default function ColoringWorkspacePage() {
       const art = artworkId ? await updateArtwork(artworkId, payload) : await createArtwork(payload)
 
       saved.current = snapshot(colors)
-      setIsPublic(!!art.is_public)
 
       if (!artworkId) {
         // pindah ke alamat karya agar simpan berikutnya memperbarui karya yang sama
@@ -233,19 +230,6 @@ export default function ColoringWorkspacePage() {
     } catch (err) {
       const fields = getFieldErrors(err)
       setSaveError(fields.image || fields.title || fields.coloring_data || getErrorMessage(err, 'Karya gagal disimpan.'))
-    } finally {
-      setBusy('')
-    }
-  }
-
-  async function togglePublish() {
-    setBusy('publish')
-    try {
-      const art = isPublic ? await unpublishArtwork(artworkId) : await publishArtwork(artworkId)
-      setIsPublic(!!art.is_public)
-      notify(art.is_public ? 'Karya dipublikasikan ke galeri.' : 'Karya kembali privat.')
-    } catch (err) {
-      notify(getErrorMessage(err, 'Gagal mengubah status karya.'))
     } finally {
       setBusy('')
     }
@@ -509,7 +493,7 @@ export default function ColoringWorkspacePage() {
           <label htmlFor="judul-karya" className="label">Judul karya</label>
           <input id="judul-karya" data-autofocus value={title} onChange={(e) => setTitle(e.target.value)} maxLength={100} className="field" aria-invalid={!!saveError} aria-describedby={saveError ? 'save-err' : undefined} />
           {saveError && <p id="save-err" role="alert" className="mt-2 text-sm text-[#B03A2E]">{saveError}</p>}
-          <p className="mt-3 text-sm text-muted">Karya disimpan sebagai privat. Kamu yang memutuskan kapan menampilkannya di galeri.</p>
+          <p className="mt-3 text-sm text-muted">Karya disimpan sebagai privat dan hanya dapat dilihat di Karya Saya.</p>
           <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <button type="button" onClick={() => setModal(null)} disabled={!!busy} className="btn-outline">Batal</button>
             <button type="submit" disabled={!!busy} className="btn-primary">
@@ -521,12 +505,9 @@ export default function ColoringWorkspacePage() {
 
       <Modal open={modal === 'done'} onClose={() => setModal(null)} title="Karya tersimpan">
         <p className="mt-3 text-sm leading-relaxed">
-          &ldquo;{title}&rdquo; sudah tersimpan di akunmu. {isPublic ? 'Karya ini tampil di galeri.' : 'Saat ini karya ini bersifat privat.'}
+          &ldquo;{title}&rdquo; sudah tersimpan di akunmu dan bersifat privat.
         </p>
         <div className="mt-6 flex flex-col gap-3">
-          <button type="button" onClick={togglePublish} disabled={busy === 'publish'} className={isPublic ? 'btn-outline' : 'btn-primary'}>
-            {busy === 'publish' ? 'Memproses...' : isPublic ? 'Tarik dari galeri' : 'Publikasikan ke galeri'}
-          </button>
           <Link to="/my-artwork" className="btn-outline">Lihat Karya Saya</Link>
           <button type="button" data-autofocus onClick={() => setModal(null)} className="py-2 text-sm font-medium text-terracotta hover:underline">Lanjut mewarnai</button>
         </div>

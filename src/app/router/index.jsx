@@ -17,8 +17,6 @@ import AcademyPage from '../../pages/academy/AcademyPage'
 import MaterialDetailPage from '../../pages/academy/MaterialDetailPage'
 import TutorialListPage from '../../pages/tutorial/TutorialListPage'
 import TutorialDetailPage from '../../pages/tutorial/TutorialDetailPage'
-import GalleryPage from '../../pages/gallery/GalleryPage'
-import ArtworkDetailPage from '../../pages/gallery/ArtworkDetailPage'
 import AboutPage from '../../pages/public/AboutPage'
 import LoginPage from '../../pages/auth/LoginPage'
 import RegisterPage from '../../pages/auth/RegisterPage'
@@ -31,7 +29,6 @@ const AdminLayout = lazy(() => import('../../layouts/AdminLayout'))
 const AdminDashboardPage = lazy(() => import('../../pages/admin/AdminDashboardPage'))
 const AdminResourcePage = lazy(() => import('../../pages/admin/AdminResourcePage'))
 const AdminUsersPage = lazy(() => import('../../pages/admin/AdminUsersPage'))
-const AdminGalleryPage = lazy(() => import('../../pages/admin/AdminGalleryPage'))
 const AdminSettingsPage = lazy(() => import('../../pages/admin/AdminSettingsPage'))
 
 export const router = createBrowserRouter([
@@ -47,8 +44,6 @@ export const router = createBrowserRouter([
       { path: '/tutorial', element: <TutorialListPage /> },
       { path: '/tutorial/:slug', element: <TutorialDetailPage /> },
       { path: '/coloring-studio', element: <StudioTemplatesPage /> },
-      { path: '/gallery', element: <GalleryPage /> },
-      { path: '/gallery/:id', element: <ArtworkDetailPage /> },
       { path: '/quiz', element: <QuizCatalogPage /> },
       { path: '/quiz/:slug/play', element: <QuizPlayPage /> },
       { path: '/quiz/result/:attemptId', element: <QuizResultPage /> },
@@ -80,7 +75,6 @@ export const router = createBrowserRouter([
           { path: 'quizzes', element: <AdminResourcePage type="quizzes" /> },
           { path: 'templates', element: <AdminResourcePage type="templates" /> },
           { path: 'users', element: <AdminUsersPage /> },
-          { path: 'gallery', element: <AdminGalleryPage /> },
           { path: 'settings', element: <AdminSettingsPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],

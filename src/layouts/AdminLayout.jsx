@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { to: '/admin/quizzes', label: 'Quiz', icon: 'fa-circle-question' },
   { to: '/admin/templates', label: 'Coloring Templates', icon: 'fa-palette' },
   { to: '/admin/users', label: 'User Management', icon: 'fa-users' },
-  { to: '/admin/gallery', label: 'Gallery Moderation', icon: 'fa-images' },
   { to: '/admin/settings', label: 'Settings', icon: 'fa-gear' },
 ]
 

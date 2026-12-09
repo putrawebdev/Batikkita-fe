@@ -87,20 +87,6 @@ export async function updateAdminUser(id, payload) {
   return data.data
 }
 
-export async function listAdminGallery(params = {}, signal) {
-  const { data } = await api.get('/admin/gallery', { params, signal })
-  return data
-}
-
-export async function moderateArtwork(id, action) {
-  if (action === 'delete') {
-    await api.delete(`/admin/gallery/${id}`)
-    return null
-  }
-  const { data } = await api.post(`/admin/gallery/${id}/${action}`)
-  return data.data
-}
-
 export async function getAdminSettings(signal) {
   const { data } = await api.get('/admin/settings', { signal })
   return data.data
