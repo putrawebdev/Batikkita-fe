@@ -1,36 +1,38 @@
-# BatikKita - Frontend (Tahap 7)
+# BatikKita Frontend
 
-React + Vite + Tailwind CSS. Terhubung ke backend Laravel lewat proxy Vite.
+React + Vite + Tailwind CSS. Saat development, Vite meneruskan permintaan API, Sanctum,
+dan storage ke backend Laravel di `http://localhost:8000`.
 
-## Menjalankan
+## Menjalankan secara lokal
 
-1. Jalankan backend (folder `backend`): `php artisan serve` (port 8000)
-2. Di folder ini:
+1. Jalankan backend di repository `Batikkita-be` mengikuti README backend.
+2. Di folder frontend ini, pasang dependensi dan mulai Vite:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-3. Buka http://localhost:5173
+3. Buka http://localhost:5173.
 
-Buka lewat **localhost:5173** (bukan 127.0.0.1) agar cookie login Sanctum berlaku.
+Buka lewat **localhost:5173** (bukan `127.0.0.1`) agar cookie login Sanctum berlaku. Tidak perlu
+mengatur `VITE_API_URL` untuk development lokal karena request menggunakan proxy Vite.
 
-## Pengaturan backend yang dibutuhkan (.env backend)
+Untuk build production:
 
+```bash
+npm run build
 ```
-SANCTUM_STATEFUL_DOMAINS=localhost:5173
-SESSION_DOMAIN=localhost
-```
 
-Setelah mengubah `.env`: `php artisan config:clear`
+Frontend dan backend berada di repository Git yang terpisah. Pastikan file `.env` lokal tidak
+di-commit; konfigurasi deployment production dikelola melalui environment variables hosting.
 
 ## Struktur
 
-- `src/app/router`      daftar rute (halaman yang belum dibuat memakai ComingSoonPage)
-- `src/layouts`         PublicLayout, AuthLayout
-- `src/components`      navbar, footer, kartu, komponen umum
-- `src/pages`           halaman publik dan autentikasi
-- `src/services`        pemanggil API (Axios)
-- `src/context`         AuthContext, SettingsContext
-- `public/images`       foto heritage dari tim (hero, tentang, halaman masuk)
+- `src/app`        routing dan konfigurasi aplikasi
+- `src/layouts`    layout halaman
+- `src/components` komponen UI
+- `src/pages`      halaman aplikasi
+- `src/services`   pemanggil API (Axios)
+- `src/context`    state aplikasi
+- `public/images`  aset gambar

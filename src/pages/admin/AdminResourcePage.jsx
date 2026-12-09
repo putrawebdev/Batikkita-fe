@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import EmptyState from '../../components/common/EmptyState'
 import ImageWithFallback from '../../components/common/ImageWithFallback'
 import Pagination from '../../components/common/Pagination'
+import RichTextEditor from '../../components/common/RichTextEditor'
 import { Skeleton } from '../../components/common/Skeleton'
 import { useFetch } from '../../hooks/useFetch'
 import { usePageTitle } from '../../hooks/usePageTitle'
@@ -29,6 +30,14 @@ const META = {
   tutorials: { title: 'Tutorial', endpoint: 'tutorials', icon: 'fa-list-check', primary: 'title', image: 'cover_image' },
   quizzes: { title: 'Quiz', endpoint: 'quizzes', icon: 'fa-circle-question', primary: 'title' },
   templates: { title: 'Coloring Templates', endpoint: 'coloring-templates', icon: 'fa-palette', primary: 'name', image: 'preview_image' },
+}
+
+const FIELD_LABELS = {
+  title: 'Judul',
+  category_id: 'Kategori Academy',
+  reading_time: 'Waktu baca',
+  summary: 'Ringkasan',
+  content: 'Konten',
 }
 
 function freshForm(type) {
@@ -103,6 +112,7 @@ export default function AdminResourcePage({ type }) {
   const [message, setMessage] = useState('')
   const [inlineImage, setInlineImage] = useState(null)
   const [uploadingInlineImage, setUploadingInlineImage] = useState(false)
+  const contentEditorRef = useRef(null)
 
   useEffect(() => {
     setEditing(null)
@@ -116,7 +126,11 @@ export default function AdminResourcePage({ type }) {
 
   const set = (key, value) => {
     setForm((current) => ({ ...current, [key]: value }))
-    setFieldErrors((current) => ({ ...current, [key]: undefined }))
+    setFieldErrors((current) => {
+      const next = { ...current }
+      delete next[key]
+      return next
+    })
     setError('')
   }
 
@@ -353,7 +367,7 @@ export default function AdminResourcePage({ type }) {
     setError('')
     try {
       const url = await uploadInlineAdminImage(inlineImage)
-      set('content', `${form.content || ''}\n<p><img src="${url}" alt=""></p>`)
+      contentEditorRef.current?.insertImage(url)
       setInlineImage(null)
     } catch (requestError) {
       setError(getErrorMessage(requestError))
@@ -450,9 +464,9 @@ export default function AdminResourcePage({ type }) {
           <div><p className="eyebrow !text-xs">{editing ? 'Edit konten' : 'Konten baru'}</p><h2 className="mt-1 text-2xl font-semibold">{editing ? `Ubah ${meta.title}` : `Tambah ${meta.title}`}</h2></div>
           <button type="button" onClick={() => setEditorOpen(false)} className="h-10 w-10 text-muted hover:bg-cream" aria-label="Tutup form"><i className="fa-solid fa-xmark" aria-hidden="true" /></button>
         </div>
-        {Object.keys(fieldErrors).length > 0 && <div role="alert" className="mb-5 border border-[#B03A2E]/40 bg-[#B03A2E]/10 px-4 py-3 text-sm text-[#7A2219]">
+        {Object.values(fieldErrors).some(Boolean) && <div role="alert" className="mb-5 border border-[#B03A2E]/40 bg-[#B03A2E]/10 px-4 py-3 text-sm text-[#7A2219]">
           <p className="font-semibold">Periksa isian berikut:</p>
-          <ul className="mt-1 list-disc pl-5">{Object.entries(fieldErrors).map(([field, text]) => <li key={field}>{field}: {text}</li>)}</ul>
+          <ul className="mt-1 list-disc pl-5">{Object.entries(fieldErrors).filter(([, text]) => text).map(([field, text]) => <li key={field}>{FIELD_LABELS[field] || field}: {text}</li>)}</ul>
         </div>}
         <div className="grid gap-4 md:grid-cols-2">
           {(type === 'motifs' || type === 'templates') && (
@@ -477,11 +491,11 @@ export default function AdminResourcePage({ type }) {
             <Field label="Kategori Academy" id="category_id" error={fieldErrors.category_id}>
               <select id="category_id" value={form.category_id} onChange={(event) => set('category_id', event.target.value)} className="field"><option value="">Pilih kategori</option>{(categories.data ?? []).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select>
             </Field>
-            <Field label="Waktu baca (menit)" id="reading_time"><TextInput id="reading_time" type="number" min="1" value={form.reading_time} onChange={(value) => set('reading_time', value)} /></Field>
-            <Field label="Ringkasan" id="summary" className="md:col-span-2"><TextArea id="summary" value={form.summary} onChange={(value) => set('summary', value)} rows={2} /></Field>
-            <Field label="Konten (HTML)" id="content" error={fieldErrors.content} className="md:col-span-2">
-              <TextArea id="content" value={form.content} onChange={(value) => set('content', value)} rows={12} placeholder="<p>Tulis isi materi di sini...</p>" />
-              <p className="mt-1 text-xs text-muted">Editor rich text belum tersedia; konten HTML dibersihkan oleh server sebelum disimpan.</p>
+            <Field label="Waktu baca (menit)" id="reading_time" error={fieldErrors.reading_time}><TextInput id="reading_time" type="number" min="1" value={form.reading_time} onChange={(value) => set('reading_time', value)} /></Field>
+            <Field label="Ringkasan" id="summary" error={fieldErrors.summary} className="md:col-span-2"><TextArea id="summary" value={form.summary} onChange={(value) => set('summary', value)} rows={2} /></Field>
+            <Field label="Konten materi" id="content" error={fieldErrors.content} className="md:col-span-2">
+              <RichTextEditor ref={contentEditorRef} id="content" value={form.content} onChange={(value) => set('content', value)} />
+              <p className="mt-1 text-xs text-muted">Tulis seperti biasa, lalu gunakan tombol format. Tidak perlu mengetik kode HTML.</p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setInlineImage(event.target.files?.[0] || null)} className="field !min-h-10 max-w-sm !py-2" aria-label="Pilih gambar untuk isi materi" />
                 <button type="button" disabled={!inlineImage || uploadingInlineImage} onClick={insertInlineImage} className="btn-outline !min-h-10 !px-3 !py-2 !text-sm">{uploadingInlineImage ? 'Mengunggah...' : 'Unggah & sisipkan gambar'}</button>
