@@ -10,7 +10,7 @@
     },
     {
       "source": "/storage/:path*",
-      "destination": "https://batikkita-be.wasmer.app/storage/:path*"
+      "destination": "https://batikkita-be.wasmer.app/api/v1/media?path=:path*"
     },
     {
       "source": "/(.*)",
